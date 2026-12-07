@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SalesPulse · Sales Analytics Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#0b1120;--card:#111a2e;--line:#1e293b;--ink:#e2e8f0;--muted:#94a3b8;--a:#38bdf8;--b:#a78bfa}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px}.brand span{color:var(--a)}
+.ctrls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,.btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer}
+.btn.p{background:var(--a);color:#06202e;border:0;font-weight:700}
+main{padding:22px 28px;display:grid;gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kpi span{color:var(--muted);font-size:12px}.kpi strong{display:block;font-size:24px;margin-top:6px}.kpi em{font-style:normal;font-size:12px}
+.up{color:#4ade80}.down{color:#f87171}
+.g2{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+h2{font-size:14px;margin:0 0 12px;color:var(--muted);font-weight:600}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:500;font-size:12px}.r{text-align:right}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:14px;text-align:center;color:var(--muted)}
+.drop.on{border-color:var(--a);color:var(--a)}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}main,header{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Sales<span>Pulse</span></div>
+  <div class="ctrls">
+    <select id="region"><option value="">All regions</option></select>
+    <select id="range"><option value="90">Last 90 days</option><option value="30">Last 30 days</option><option value="365">All data</option></select>
+    <label class="btn p">Upload CSV<input type="file" id="file" accept=".csv" hidden></label>
+    <button class="btn" id="export">Export summary</button>
+  </div>
+</header>
+<main>
+  <div class="drop" id="drop">Drop a sales CSV here (columns: date, region, product, units, revenue) or use the sample data below.</div>
+  <section class="kpis" id="kpis"></section>
+  <section class="g2">
+    <div class="card"><h2>Revenue trend (weekly)</h2><canvas id="trend" height="110"></canvas></div>
+    <div class="card"><h2>Revenue by region</h2><canvas id="regions" height="200"></canvas></div>
+  </section>
+  <section class="g2">
+    <div class="card"><h2>Top products</h2><table id="top"></table></div>
+    <div class="card"><h2>Insights</h2><ul id="insights"></ul></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
